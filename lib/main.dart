@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -28,11 +29,17 @@ Future<void> main() async {
   // Initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // Initialize Google Sign-In
-  await GoogleSignIn.instance.initialize(
-    clientId: _iosClientId,
-    serverClientId: _webClientId,
-  );
+  // Initialize Google Sign-In according to platform
+  if (kIsWeb) {
+    await GoogleSignIn.instance.initialize(clientId: _webClientId);
+  } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+    await GoogleSignIn.instance.initialize(
+      clientId: _iosClientId,
+      serverClientId: _webClientId,
+    );
+  } else if (defaultTargetPlatform == TargetPlatform.android) {
+    await GoogleSignIn.instance.initialize(serverClientId: _webClientId);
+  }
 
   // Listen for Firebase session changes
   SessionService.listen();
@@ -94,6 +101,103 @@ Future<void> signOutUser() async {
 
   Get.offAll(() => const SplashLogin());
 }
+
+// import 'package:firebase_auth/firebase_auth.dart';
+// import 'package:firebase_core/firebase_core.dart';
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+// import 'package:get_storage/get_storage.dart';
+// import 'package:google_sign_in/google_sign_in.dart';
+// import 'package:twin/controllers/app_controller.dart';
+// import 'package:twin/views/Authrization/session_services.dart';
+// import 'package:twin/views/shell_view.dart';
+
+// import 'firebase_options.dart';
+// import 'core/theme.dart';
+// import 'views/mainsplash.dart';
+
+// // Google OAuth Client IDs
+// const String _iosClientId =
+//     '475067046837-8pnf9ncdkac3b81ait6qd32fsuht54qu.apps.googleusercontent.com';
+
+// const String _webClientId =
+//     '475067046837-v3bi84oep35kr0fgs8inf0j3dvdc4bf2.apps.googleusercontent.com';
+
+// Future<void> main() async {
+//   WidgetsFlutterBinding.ensureInitialized();
+
+//   // Initialize local storage
+//   await GetStorage.init();
+
+//   // Initialize Firebase
+//   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+//   // Initialize Google Sign-In
+//   await GoogleSignIn.instance.initialize(
+//     clientId: _iosClientId,
+//     serverClientId: _webClientId,
+//   );
+
+//   // Listen for Firebase session changes
+//   SessionService.listen();
+
+//   Get.put(AppController());
+
+//   runApp(const TwinsApp());
+// }
+
+// class TwinsApp extends StatelessWidget {
+//   const TwinsApp({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return GetMaterialApp(
+//       title: 'Twins Handyman',
+//       debugShowCheckedModeBanner: false,
+//       theme: buildTheme(),
+//       home: const AuthGate(),
+//     );
+//   }
+// }
+
+// /// Chooses the first screen using Firebase authentication state.
+// class AuthGate extends StatelessWidget {
+//   const AuthGate({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return StreamBuilder<User?>(
+//       stream: FirebaseAuth.instance.authStateChanges(),
+//       builder: (context, snapshot) {
+//         if (snapshot.hasData) {
+//           return const ShellView();
+//         }
+
+//         if (snapshot.connectionState == ConnectionState.waiting) {
+//           return SessionService.isLoggedIn
+//               ? const ShellView()
+//               : const SplashLogin();
+//         }
+
+//         return const SplashLogin();
+//       },
+//     );
+//   }
+// }
+
+// /// Call from your logout button: await signOutUser();
+// Future<void> signOutUser() async {
+//   try {
+//     await GoogleSignIn.instance.signOut();
+//   } catch (e) {
+//     debugPrint('Google sign-out error: $e');
+//   }
+
+//   await FirebaseAuth.instance.signOut();
+//   await SessionService.clear();
+
+//   Get.offAll(() => const SplashLogin());
+// }
 
 // import 'package:firebase_auth/firebase_auth.dart';
 // import 'package:firebase_core/firebase_core.dart';

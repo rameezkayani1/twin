@@ -31,10 +31,10 @@
               "client_type": 3
             },
             {
-              "client_id": "475067046837-j0lbfrf8nt07tv0etq64jrmd4nqa06mp.apps.googleusercontent.com",
+              "client_id": "475067046837-8pnf9ncdkac3b81ait6qd32fsuht54qu.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.twin"
+                "bundle_id": "com.handyman.twin.ios"
               }
             }
           ]
@@ -67,10 +67,10 @@
               "client_type": 3
             },
             {
-              "client_id": "475067046837-j0lbfrf8nt07tv0etq64jrmd4nqa06mp.apps.googleusercontent.com",
+              "client_id": "475067046837-8pnf9ncdkac3b81ait6qd32fsuht54qu.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.twin"
+                "bundle_id": "com.handyman.twin.ios"
               }
             }
           ]
@@ -119,10 +119,10 @@
               "client_type": 3
             },
             {
-              "client_id": "475067046837-j0lbfrf8nt07tv0etq64jrmd4nqa06mp.apps.googleusercontent.com",
+              "client_id": "475067046837-8pnf9ncdkac3b81ait6qd32fsuht54qu.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.twin"
+                "bundle_id": "com.handyman.twin.ios"
               }
             }
           ]
