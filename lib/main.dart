@@ -6,12 +6,14 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:twin/controllers/app_controller.dart';
+import 'package:twin/views/Authrization/login_page.dart';
 import 'package:twin/views/Authrization/session_services.dart';
 import 'package:twin/views/shell_view.dart';
 
 import 'firebase_options.dart';
 import 'core/theme.dart';
-import 'views/mainsplash.dart';
+
+// import 'views/mainsplash.dart';
 
 // Google OAuth Client IDs
 const String _iosClientId =
@@ -79,10 +81,10 @@ class AuthGate extends StatelessWidget {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return SessionService.isLoggedIn
               ? const ShellView()
-              : const SplashLogin();
+              : const LoginView();
         }
 
-        return const SplashLogin();
+        return const LoginView();
       },
     );
   }
@@ -99,7 +101,7 @@ Future<void> signOutUser() async {
   await FirebaseAuth.instance.signOut();
   await SessionService.clear();
 
-  Get.offAll(() => const SplashLogin());
+  Get.offAll(() => const LoginView());
 }
 
 // import 'package:firebase_auth/firebase_auth.dart';
